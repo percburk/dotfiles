@@ -75,7 +75,7 @@ alias lg="lazygit"
 alias cx="codex"
 alias cc="claude"
 alias ag="agent"
-alias piu="pi update && pi update --extensions"
+alias piu="pi update --all"
 
 # dotfiles bare repo aliases
 alias cfg="/opt/homebrew/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME"
