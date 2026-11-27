@@ -37,7 +37,6 @@ function hch() {
 
 
 # app aliases
-alias arc="open -a Arc"
 alias chrome="open -a 'Google Chrome'"
 alias spotify="open -a Spotify"
 # slack CLI needs this
@@ -76,6 +75,7 @@ alias lg="lazygit"
 alias cx="codex"
 alias cc="claude"
 alias ag="agent"
+alias piu="pi update && pi update --extensions"
 
 # dotfiles bare repo aliases
 alias cfg="/opt/homebrew/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME"

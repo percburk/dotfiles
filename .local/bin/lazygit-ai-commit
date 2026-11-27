@@ -4,6 +4,7 @@ set -eu
 
 MAX_DIFF_BYTES=65536
 ALLOWED_TYPES='feat|fix|refactor|perf|test|docs|build|ci|chore|style|revert'
+SCOPE_PATTERN='[a-z0-9][a-z0-9._/-]*'
 
 fail() {
   printf 'Error: %s\n' "$1" >&2
@@ -27,7 +28,10 @@ branch=${branch:-detached HEAD}
 system_prompt=$(cat <<'EOF'
 Write one Conventional Commit subject from the supplied staged Git changes.
 Return exactly one plain-text line and nothing else.
-Use the format TYPE: description with no scope and no exclamation mark.
+Use the format TYPE(scope): description with no exclamation mark.
+The scope is required: one short lowercase word naming the domain, module, or
+area the change touches (for example api, auth, parser, deps). Use only a-z, 0-9,
+hyphens, dots, underscores, or slashes, with no spaces.
 The description must start lowercase, use imperative mood, have no trailing period,
 and make the entire line at most 72 characters.
 If Requested type is auto, choose exactly one of feat, fix, refactor, perf, test,
@@ -54,9 +58,9 @@ message=$(printf '%s\n' "$output" | sed -n '/[^[:space:]]/{s/\r$//;p;q;}')
 [ -n "$message" ] || fail 'Pi returned an empty commit message.'
 
 if [ "$type" = auto ]; then
-  pattern="^($ALLOWED_TYPES): [^[:space:]].*$"
+  pattern="^($ALLOWED_TYPES)\\($SCOPE_PATTERN\\): [^[:space:]].*$"
 else
-  pattern="^${type}: [^[:space:]].*$"
+  pattern="^${type}\\($SCOPE_PATTERN\\): [^[:space:]].*$"
 fi
 
 printf '%s\n' "$message" | grep -Eq "$pattern" ||
