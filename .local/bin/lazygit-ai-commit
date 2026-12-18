@@ -15,8 +15,8 @@ fail() {
 type=$1
 
 case "$type" in
-  auto|feat|fix|refactor|perf|test|docs|build|ci|chore|style|revert) ;;
-  *) fail "Unknown commit type: $type" ;;
+auto | feat | fix | refactor | perf | test | docs | build | ci | chore | style | revert) ;;
+*) fail "Unknown commit type: $type" ;;
 esac
 
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || fail 'Not inside a Git repository.'
@@ -25,7 +25,8 @@ git diff --cached --quiet && fail 'No staged changes. Stage changes before gener
 branch=$(git branch --show-current)
 branch=${branch:-detached HEAD}
 
-system_prompt=$(cat <<'EOF'
+system_prompt=$(
+  cat <<'EOF'
 Write one Conventional Commit subject from the supplied staged Git changes.
 Return exactly one plain-text line and nothing else.
 Use the format TYPE(scope): description with no exclamation mark.

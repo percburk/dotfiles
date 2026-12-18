@@ -1,0 +1,5 @@
+interface:
+  display_name: "Saute Build"
+  short_description: "Implement a saved saute plan and run its validation"
+policy:
+  allow_implicit_invocation: false

@@ -1,10 +1,10 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "cursor",
-  "defaultModel": "claude-opus-5-5@300k",
+  "defaultModel": "gpt-6.3-astra@272k",
   "defaultThinkingLevel": "high",
   "subagents": {
-    "defaultModel": "cursor/claude-sonnet-5-5@300k",
+    "defaultModel": "cursor/gemini-4-neon@300k",
     "defaultProvider": "cursor",
     "defaultThinking": "medium",
     "modelScope": {
@@ -17,14 +17,14 @@
     },
     "agentOverrides": {
       "scout": {
-        "model": "cursor/claude-haiku-5-5@300k",
-        "thinking": "low",
+        "model": "cursor/muse-ember-1.1@300k",
+        "thinking": "high",
         "fast": false,
         "advertise": true
       },
       "researcher": {
-        "model": "cursor/claude-sonnet-5-5@300k",
-        "thinking": "medium",
+        "model": "cursor/gemini-4-neon@300k",
+        "thinking": "high",
         "fast": false,
         "advertise": true
       },
@@ -49,7 +49,7 @@
         "fast": false
       },
       "oracle": {
-        "model": "cursor/claude-fable-5-2@300k",
+        "model": "cursor/gpt-6.3-astra@272k",
         "thinking": "high",
         "fast": false,
         "advertise": true
@@ -114,11 +114,11 @@
     "cursor/claude-fable-5-2@300k",
     "cursor/muse-wonder-1.0@300k",
     "cursor/grok-4.7@256k",
-    "cursor/grok-4.7@256k:fast",
     "cursor/gemini-4-neon@300k",
-    "cursor/gpt-6.2-astra@272k",
     "cursor/gpt-6.1-terra@272k",
-    "cursor/gpt-6.2-sol@272k"
+    "cursor/gpt-6.2-sol@272k",
+    "cursor/gpt-6.3-astra@272k",
+    "cursor/muse-ember-1.1@300k"
   ],
   "autocompleteMaxVisible": 10,
   "fullscreenExitOutput": "resume-hint",
@@ -129,10 +129,10 @@
   ],
   "deviceId": "bc9f2922-6c98-48eb-8636-1a4d807e3917",
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
-    "{\"source\":\"npm:pi-cursor-sdk\",\"scope\":\"user\"}": "0.5.54",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
+    "{\"source\":\"npm:pi-cursor-sdk\",\"scope\":\"user\"}": "0.5.67",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
-    "{\"source\":\"npm:@narumitw/pi-btw\",\"scope\":\"user\"}": "0.65.0"
+    "{\"source\":\"npm:@narumitw/pi-btw\",\"scope\":\"user\"}": "0.68.0"
   }
 }

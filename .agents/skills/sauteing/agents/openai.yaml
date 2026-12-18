@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sauteing"
+  short_description: "Shared interview process and root-level implementation plan"
+policy:
+  allow_implicit_invocation: false

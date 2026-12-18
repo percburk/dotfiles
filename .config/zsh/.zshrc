@@ -59,11 +59,6 @@ source "$ZDOTDIR/ayu-dark-zsh-syntax-highlighting.zsh"
 # fnm node version manager
 eval "$(fnm env --use-on-cd --shell zsh)"
 
-# Init Zellij terminal multiplexer on start, only for ghostty though
-# if [[ $TERM_PROGRAM == "ghostty" ]]; then
-#   eval "$(zellij setup --generate-auto-start zsh)"
-# fi
-
 # zoxide smart cd
 eval "$(zoxide init zsh)"
 

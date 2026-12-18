@@ -1,0 +1,5 @@
+interface:
+  display_name: "Saute Me MD"
+  short_description: "Answer an evolving questionnaire, then save the agreed plan"
+policy:
+  allow_implicit_invocation: false

@@ -14,6 +14,9 @@ export PI_CURSOR_NATIVE_TOOLS=0
 export PI_CURSOR_EXPOSE_BUILTIN_TOOLS=1
 export PI_CURSOR_SETTING_SOURCES=none
 
+# set pi-quick model
+export PI_QUICK_MODEL="cursor/muse-ember-1.1@300k"
+
 # make Homebrew binaries visible to non-interactive ssh (mosh-server, herdr)
 case ":$PATH:" in
   *":/opt/homebrew/bin:"*) ;;

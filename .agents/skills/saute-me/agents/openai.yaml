@@ -1,0 +1,5 @@
+interface:
+  display_name: "Saute Me"
+  short_description: "Use native question UI to agree and save a plan"
+policy:
+  allow_implicit_invocation: false

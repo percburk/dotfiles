@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "skills": {
+    "block-kit": {
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "skillPath": "skills/block-kit/SKILL.md",
+      "computedHash": "812e43deb27d55a837d799f151f97ec3d39826313a998ac83052370180d49c65"
+    },
+    "create-slack-app": {
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "skillPath": "skills/create-slack-app/SKILL.md",
+      "computedHash": "d8c1c68c60b50d0272ef5c2148a20d979aa434df4df52e16b9fe0f4bade7934a"
+    },
+    "deploy-slack-app": {
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "skillPath": "skills/deploy-slack-app/SKILL.md",
+      "computedHash": "6155b478141d5f9b1afb6c602ef2fc6a5326185c67a17f0ab108b7c1644f4ee8"
+    },
+    "slack-api": {
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "skillPath": "skills/slack-api/SKILL.md",
+      "computedHash": "d656bf5691f327e37446345a248fb5fd00d309f426205fa593477da8523958c1"
+    },
+    "slack-cli": {
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "skillPath": "skills/slack-cli/SKILL.md",
+      "computedHash": "1a08d2715473c5dce350cd50b3980f9e6e9def776327278d269c73f095ef22f7"
+    },
+    "slack-docs": {
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "skillPath": "skills/slack-docs/SKILL.md",
+      "computedHash": "d8b24498b80969f2a0473078e0b89ae493f3f6073697ab9670b1e1987777611b"
+    },
+    "slack-messaging": {
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "skillPath": "skills/slack-messaging/SKILL.md",
+      "computedHash": "5ade5a5d2698e71a9010b750097ebaf3e6a8055591ba7611d3f8128f32be6699"
+    },
+    "slack-search": {
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "skillPath": "skills/slack-search/SKILL.md",
+      "computedHash": "b4b2337313f55fa1b6dd6660345fa257135c3a017429947f186117b88fd95637"
+    },
+    "test-slack-app": {
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "skillPath": "skills/test-slack-app/SKILL.md",
+      "computedHash": "9a719c72d21726d7ca4091c3daabde9b74b7b6f8e25513198bcf2caa72775099"
+    }
+  }
+}

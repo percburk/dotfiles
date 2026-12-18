@@ -1,0 +1,5 @@
+interface:
+  display_name: "Saute Me Vox"
+  short_description: "Answer numbered chat questions, then save the agreed plan"
+policy:
+  allow_implicit_invocation: false
