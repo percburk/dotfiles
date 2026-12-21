@@ -360,8 +360,9 @@ function renderHeader(width: number, phase: number, subtitleText: string) {
   const artLines = asciiArt.map((line, row) =>
     gradientText(center(line, width), phase + row * 0.045, palette)
   )
-  const subtitleLines = wrapSubtitle(subtitleText, width).map((line, row) =>
-    `${BOLD}${gradientText(center(line, width), phase + 0.18 + row * 0.045, palette)}${RESET}`
+  const subtitleLines = wrapSubtitle(subtitleText, width).map(
+    (line, row) =>
+      `${BOLD}${gradientText(center(line, width), phase + 0.18 + row * 0.045, palette)}${RESET}`
   )
 
   return [

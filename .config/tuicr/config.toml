@@ -1,2 +1,6 @@
 leader = " "
 theme = "ayu-mirage"
+minimal_ui = false
+file_list_position = "right"
+comment_vim = true
+comment_tab_width = 2
