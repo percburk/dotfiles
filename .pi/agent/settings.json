@@ -18,41 +18,31 @@
     "agentOverrides": {
       "scout": {
         "model": "cursor/muse-ember-1.1@300k",
-        "thinking": "high",
-        "fast": false,
-        "advertise": true
+        "thinking": "high"
       },
       "researcher": {
         "model": "cursor/gemini-4-neon@300k",
-        "thinking": "high",
-        "fast": false,
-        "advertise": true
+        "thinking": "high"
       },
       "worker": {
         "model": "cursor/claude-opus-5-5@300k",
-        "thinking": "medium",
-        "fast": false
+        "thinking": "medium"
       },
       "reviewer": {
         "model": "cursor/gemini-4-neon@300k",
-        "thinking": "high",
-        "fast": false,
-        "advertise": true
+        "thinking": "high"
       },
       "evidence-auditor": {
         "model": "cursor/gemini-4-neon@300k",
-        "thinking": "high",
-        "fast": false
+        "thinking": "high"
       },
       "delegate": {
-        "thinking": "medium",
-        "fast": false
+        "model": "inherit",
+        "thinking": "medium"
       },
       "oracle": {
         "model": "cursor/gpt-6.3-astra@272k",
-        "thinking": "high",
-        "fast": false,
-        "advertise": true
+        "thinking": "high"
       }
     }
   },
@@ -153,8 +143,8 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
     "{\"source\":\"npm:pi-cursor-sdk\",\"scope\":\"user\"}": "0.5.70",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0",
     "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
-    "{\"source\":\"npm:@narumitw/pi-btw\",\"scope\":\"user\"}": "0.68.0"
+    "{\"source\":\"npm:@narumitw/pi-btw\",\"scope\":\"user\"}": "0.68.1"
   }
 }
