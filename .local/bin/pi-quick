@@ -8,8 +8,9 @@
 
 set -eu
 
-PI=/Users/kevin.burk/.pi/agent/bin/pi
-CURSOR_EXT=/Users/kevin.burk/.pi/agent/npm/node_modules/pi-cursor-sdk/dist/index.js
+PI_AGENT_DIR="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
+PI="$PI_AGENT_DIR/bin/pi"
+CURSOR_EXT="$PI_AGENT_DIR/npm/node_modules/pi-cursor-sdk/dist/index.js"
 MODEL="${PI_QUICK_MODEL:-cursor/claude-haiku-5-5@300k}"
 TIMEOUT="${PI_QUICK_TIMEOUT:-30}"
 

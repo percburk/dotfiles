@@ -41,7 +41,18 @@ Describe only the staged patch. Never use Markdown, quotes, or backticks.
 EOF
 )
 
-if ! output=$(
+tmp_dir=${TMPDIR:-/tmp}
+stderr_file=$(mktemp "${tmp_dir%/}/lazygit-ai-commit.XXXXXX")
+cleanup() {
+  rm -f "$stderr_file"
+}
+trap cleanup EXIT
+trap 'cleanup; trap - HUP; kill -HUP $$' HUP
+trap 'cleanup; trap - INT; kill -INT $$' INT
+trap 'cleanup; trap - TERM; kill -TERM $$' TERM
+
+status=0
+output=$(
   {
     printf 'Requested type: %s\n' "$type"
     printf 'Current branch: %s\n\n' "$branch"
@@ -50,13 +61,29 @@ if ! output=$(
     printf '\nStaged patch, truncated to %s bytes:\n' "$MAX_DIFF_BYTES"
     git diff --cached --no-ext-diff --no-color --unified=3 | head -c "$MAX_DIFF_BYTES"
   } |
-    pi-quick --system-prompt "$system_prompt" 2>/dev/null
-); then
-  fail 'Pi failed to generate a commit message.'
+    { pi-quick --system-prompt "$system_prompt"; } 2>"$stderr_file"
+) || status=$?
+
+err=$(cat "$stderr_file")
+case "$err" in
+*[![:space:]]*) ;;
+*) err='' ;;
+esac
+
+if [ "$status" -ne 0 ]; then
+  if [ -n "$err" ]; then
+    fail "Pi failed to generate a commit message (exit $status): $err"
+  fi
+  fail "Pi failed to generate a commit message (exit $status)."
 fi
 
 message=$(printf '%s\n' "$output" | sed -n '/[^[:space:]]/{s/\r$//;p;q;}')
-[ -n "$message" ] || fail 'Pi returned an empty commit message.'
+if [ -z "$message" ]; then
+  if [ -n "$err" ]; then
+    fail "Pi returned an empty commit message: $err"
+  fi
+  fail 'Pi returned an empty commit message.'
+fi
 
 if [ "$type" = auto ]; then
   pattern="^($ALLOWED_TYPES)\\($SCOPE_PATTERN\\): [^[:space:]].*$"
