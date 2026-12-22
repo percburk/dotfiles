@@ -25,7 +25,7 @@
         "thinking": "high"
       },
       "worker": {
-        "model": "cursor/claude-opus-5-5@300k",
+        "model": "cursor/claude-opus-5-6@300k",
         "thinking": "medium"
       },
       "reviewer": {
@@ -121,16 +121,16 @@
     "./extensions/vim-powerline.ts"
   ],
   "enabledModels": [
-    "cursor/claude-sonnet-5-5@300k",
     "cursor/claude-haiku-5-5@300k",
-    "cursor/claude-opus-5-5@300k",
     "cursor/claude-fable-5-2@300k",
     "cursor/gemini-4-neon@300k",
     "cursor/gpt-6.1-terra@272k",
     "cursor/gpt-6.2-sol@272k",
     "cursor/gpt-6.3-astra@272k",
     "cursor/muse-ember-1.1@300k",
-    "cursor/gemini-helium@300k"
+    "cursor/gemini-helium@300k",
+    "cursor/claude-opus-5-6@300k",
+    "cursor/claude-sonnet-5-6@300k"
   ],
   "autocompleteMaxVisible": 10,
   "fullscreenExitOutput": "resume-hint",

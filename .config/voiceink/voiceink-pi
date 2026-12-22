@@ -10,10 +10,13 @@ prompt_dir=${0:A:h}/prompts
 thinking=minimal
 system_prompt=$VOICEINK_SYSTEM_PROMPT
 
-if [[ $system_prompt =~ '@prompt ([A-Za-z0-9_-]+)( +@thinking +([a-z]+))?' ]]; then
+# Capture the whole level so the allowlist rejects typos and missing values.
+if [[ $system_prompt =~ '@prompt[[:blank:]]+([A-Za-z0-9_-]+)([[:blank:]]+@thinking([[:blank:]]+([^[:space:]]+))?)?' ]]; then
   directive=$MATCH
   name=$match[1]
-  thinking=${match[3]:-$thinking}
+  if [[ -n $match[2] ]]; then
+    thinking=$match[4]
+  fi
   file=$prompt_dir/$name.md
   if [[ ! -f $file ]]; then
     print -u2 "voiceink-pi: no prompt file at $file"
@@ -26,16 +29,23 @@ if [[ $system_prompt =~ '@prompt ([A-Za-z0-9_-]+)( +@thinking +([a-z]+))?' ]]; t
   system_prompt=${system_prompt/"$directive"/$(<$file)}
 fi
 
-app=$(lsappinfo info -only name "$(lsappinfo front)" | cut -d'"' -f4)
+user_prompt=$VOICEINK_USER_PROMPT
+if front=$(lsappinfo front 2>/dev/null) && [[ -n $front ]] &&
+   info=$(lsappinfo info -only name "$front" 2>/dev/null) &&
+   [[ $info =~ '"(LSDisplayName|name)"[[:blank:]]*=[[:blank:]]*"([^"]+)"' ]]; then
+  user_prompt+=$'\n'"<ACTIVE_APP>$match[2]</ACTIVE_APP>"
+fi
 
+# VoiceInk may launch without the login shell's PATH.
+path+=("$HOME/.local/bin")
+# Pi treats leading @ and - specially in positional arguments.
 rc=0
-output=$(/Users/kevin.burk/.local/bin/pi-quick --thinking "$thinking" \
-  --system-prompt "$system_prompt" \
-  "$VOICEINK_USER_PROMPT"$'\n'"<ACTIVE_APP>$app</ACTIVE_APP>") || rc=$?
+output=$(pi-quick --thinking "$thinking" \
+  --system-prompt "$system_prompt" <<< "$user_prompt") || rc=$?
 
-if (( rc == 124 || rc == 137 )); then
+if (( rc == 124 || rc == 137 )) && [[ -n ${VOICEINK_TRANSCRIPT:-} ]]; then
   print -u2 "voiceink-pi: model timed out, printing the raw transcript"
-  print -rn -- "${VOICEINK_TRANSCRIPT:-}"
+  print -rn -- "$VOICEINK_TRANSCRIPT"
   exit 0
 fi
 (( rc == 0 )) || exit $rc

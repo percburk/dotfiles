@@ -49,6 +49,28 @@
       "useClipboardContext" : false
     },
     {
+      "id" : "2F30198A-07C8-4821-AA30-77577660BDB4",
+      "selectedTranscriptionModelName" : "parakeet-ultra",
+      "icon" : {
+        "value" : "wand.and.stars",
+        "kind" : "symbol"
+      },
+      "useSelectedTextContext" : false,
+      "autoSendKey" : "none",
+      "isAIEnhancementEnabled" : true,
+      "isRealtimeTranscriptionEnabled" : true,
+      "isTextFormattingEnabled" : true,
+      "useScreenCapture" : false,
+      "selectedLanguage" : "auto",
+      "selectedPrompt" : "7641C2A9-892F-471F-9657-B5F11017F59A",
+      "selectedAIProvider" : "Local CLI",
+      "isEnabled" : true,
+      "isDefault" : false,
+      "outputMode" : "paste",
+      "name" : "Cleanup",
+      "useClipboardContext" : false
+    },
+    {
       "id" : "6FE38397-64E4-4CDA-8610-02921228D8D3",
       "selectedTranscriptionModelName" : "parakeet-ultra",
       "icon" : {
@@ -181,6 +203,12 @@
       "title" : "Informal",
       "promptText" : "@prompt informal @thinking minimal",
       "id" : "319B8250-6366-4809-8ADA-2F218FCD51BE",
+      "useSystemInstructions" : false
+    },
+    {
+      "title" : "Cleanup",
+      "promptText" : "@prompt cleanup @thinking minimal",
+      "id" : "7641C2A9-892F-471F-9657-B5F11017F59A",
       "useSystemInstructions" : false
     },
     {
